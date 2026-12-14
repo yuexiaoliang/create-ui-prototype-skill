@@ -4,13 +4,14 @@
 
 ## 修改范围
 
-- 直接修改 [Skill 源文件](.agents/skills/create-ui-prototype/SKILL.md)。该目录同时是项目内的调用入口，保留一份源码即可。
-- 只把使用 Skill 时需要的资源放进 Skill 目录。开发工具放在 `scripts/`，测试用例和输入资料放在 `evals/`。
+- 按 [Agent Skills 公开规范](https://agentskills.io/specification) 维护 [Skill 源文件](skills/create-ui-prototype/SKILL.md)。`skills/create-ui-prototype/` 是唯一源码，整个文件夹应能脱离仓库独立使用。
+- 用能力描述任务，如渲染页面、截取画面。具体 AI 工具的安装路径、调用语法和配置只写在项目说明中。工具专用入口可以在本地指向源码，分发包不依赖这些入口。
+- 只把使用 Skill 时需要的资源放进 Skill 目录，使用相对路径引用。开发工具放在仓库根目录的 `scripts/`，测试用例和输入资料放在 `evals/`。
 - 「书醒」是测试案例。仅在指定案例中使用它的产品规格，避免将移动端、听书等特定需求写成通用规则。
 - 讨论或修改 Skill 时，按本次任务处理。只有在制作原型或实际试跑用例时才生成原型。
 
 ## 迭代收尾
 
-运行 `python3 scripts/check.py`。改动影响原型行为时，按[回归用例](evals/README.md)复测相关场景，分别说明结构检查和实际试跑的结果。
+运行 `python3 scripts/check.py`。需要交付 ZIP 时加上 `--package`，并验证解压后的文件夹能独立使用。改动影响原型行为时，按[回归用例](evals/README.md)复测相关场景，分别说明结构检查、安装验证和实际试跑的结果。
 
 检查缓存、构建产物、候选安装包和测试副本。清理已被替代或失效且可重新生成的内容，保留仍在使用的产物、复测或回滚所需的版本、验收证据和不可重建的数据。

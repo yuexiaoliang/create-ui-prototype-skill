@@ -3,6 +3,9 @@
 /build/
 /dist/
 
+# 开发机可选的快捷入口，唯一源码位于 skills/。
+/.agents/skills/create-ui-prototype
+
 # 本地开发环境与缓存
 .DS_Store
 /.venv/
