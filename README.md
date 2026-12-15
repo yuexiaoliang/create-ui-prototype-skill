@@ -76,3 +76,7 @@ python3 scripts/check.py --package
 ```
 
 检查通过后生成 `dist/create-ui-prototype.zip`，只包含 Skill 文件夹内的分发内容。ZIP 留在本地，不提交到 Git。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。
