@@ -12,7 +12,7 @@
 npx skills add ../create-ui-prototype-test --skill create-ui-prototype
 ```
 
-**从 GitHub 安装**　请使用有仓库访问权限的 GitHub 账号完成 Git 认证。
+**从 GitHub 安装**
 
 ```sh
 npx skills add yuexiaoliang/create-ui-prototype-skill --skill create-ui-prototype
