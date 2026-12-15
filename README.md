@@ -12,10 +12,10 @@
 npx skills add ../create-ui-prototype-test --skill create-ui-prototype
 ```
 
-**从 GitHub 安装**　项目发布到 GitHub 后，将模板中的 `OWNER/REPO` 换成实际的仓库所有者和仓库名。
+**从 GitHub 安装**　请使用有仓库访问权限的 GitHub 账号完成 Git 认证。
 
 ```sh
-npx skills add OWNER/REPO --skill create-ui-prototype
+npx skills add yuexiaoliang/create-ui-prototype-skill --skill create-ui-prototype
 ```
 
 如果安装时提示选择 AI 工具，选中你使用的工具。安装后，在该工具的技能列表里查找 `create-ui-prototype`。更多选项见 [Skills CLI 安装命令](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)。
