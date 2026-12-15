@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活动物料</title>
+<style>
+  :root { --accent: #12644c; --line: #d5dfda; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f7f5; color: #182e27; font: 16px/1.5 system-ui, sans-serif; }
+  main { width: min(100%, 432px); margin: auto; padding: 28px 16px; }
+  h1 { margin: 0; font-size: 24px; }
+  p { margin: 6px 0 20px; font-size: 14px; color: #50645b; }
+  section { background: white; border-radius: 16px; border: 1px solid var(--line); }
+  article, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+  article + article, footer { border-top: 1px solid var(--line); }
+  strong { white-space: nowrap; font-size: 15px; }
+  .quantity { display: flex; align-items: center; flex: none; }
+  button { min-width: 44px; min-height: 44px; color: var(--accent); background: #e6f2ec;
+    border-radius: 12px; border: 0; font: 600 20px system-ui, sans-serif; cursor: pointer; }
+  button:disabled { background: #f0f2f1; color: #65706b; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  output { width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+  #reset { font-size: 14px; padding-inline: 14px; background: transparent; }
+</style>
+<main>
+  <h1>活动物料</h1>
+  <p>每种最多选 3 件，合计数量随选择更新。</p>
+  <section aria-label="物料清单">
+    <footer><b aria-live="polite"></b><button id="reset">重置</button></footer>
+  </section>
+</main>
+<script>
+  const footer = document.querySelector("footer");
+  const rows = ["签到笔", "可折叠双面桌面展示牌"].map(name => {
+    const row = document.createElement("article");
+    row.innerHTML = `<strong>${name}</strong>
+      <div class="quantity">
+        <button aria-label="减少${name}" disabled>−</button>
+        <output aria-label="${name}数量">0</output>
+        <button aria-label="增加${name}">+</button>
+      </div>`;
+    footer.before(row);
+    const [minus, plus] = row.querySelectorAll("button");
+    const output = row.querySelector("output");
+    function set(value) {
+      output.value = value;
+      minus.disabled = value === 0;
+      plus.disabled = value > 3;
+    }
+    for (const [button, delta] of [[minus, -1], [plus, 1]]) {
+      button.onclick = () => {
+        set(Number(output.value) + delta);
+        updateTotal();
+      };
+    }
+    return { output, set };
+  });
+  function updateTotal() {
+    const total = rows.reduce((sum, row) => sum + Number(row.output.value), 0);
+    footer.querySelector("b").textContent = `合计 ${total} 件`;
+  }
+  document.getElementById("reset").onclick = () => rows.forEach(row => row.set(0));
+  updateTotal();
+</script>
+</html>
